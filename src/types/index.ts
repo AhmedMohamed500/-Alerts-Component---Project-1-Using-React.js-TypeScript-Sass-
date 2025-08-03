@@ -1,0 +1,1 @@
+export type AlertTypes = "alert-primary" | "alert-danger" | "alert-secondary" | "alert-success" | "alert-warning" | "alert-info"

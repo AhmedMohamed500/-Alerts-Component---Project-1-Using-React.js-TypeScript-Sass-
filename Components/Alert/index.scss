@@ -1,0 +1,71 @@
+//* Primary-Color
+$primaryborderBackground : #4d8ff3;
+$primaryerrorBackground : #0d6efd;
+$primaryerrorColor : #fff;
+
+//*Secondary-Color
+$secondaryborderColor :  #ccd2d6;
+$secondaryerrorBackground : #6c757d;
+$secondaryerrorColor :  #e5e7e9;
+
+//* Success - Color
+$successborderColor :  #c9ebdb;;
+$successerrorBackground : #28a745;
+$successerrorColor : #fafdf8;
+
+//* Danger - Color
+$dangerborderColor :  #f3acb3;
+$dangererrorBackground : #dc3545;
+$dangererrorColor : #fcfdfb;
+
+//* Warning - color
+$warningborderColor :  #eec95a;
+$warningerrorBackground : #ffc107;
+$warningerrorColor : #f4f7f3;
+
+//* Info - Color
+$infoborderColor :  #8bdff8;
+$infoerrorBackground : #5bc0de;
+$infoerrorColor : #fbfffa;
+
+@mixin alert($name , $background , $borderColor , $color){
+.#{$name}{
+    border: 2px dotted $borderColor ;
+    background-color: $background ;
+    border-radius: 0.8rem;
+    padding: 1.3rem;
+    color: $color;
+    margin: 1rem;
+    
+    .alert-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.title{
+    display: flex;
+    align-items: center;
+    font-size : 1.2rem
+    
+}
+p{
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.3rem;
+    margin-top: 1.2rem;
+    font-weight: bold;
+}
+svg{
+    margin-right: 0.5rem;
+}
+}
+
+}
+
+@include alert("alert-primary" , $primaryerrorBackground, $primaryborderBackground, $primaryerrorColor);
+@include alert("alert-secondary" , $secondaryerrorBackground, $secondaryborderColor , $secondaryerrorColor);
+@include alert("alert-success" , $successerrorBackground , $successborderColor , $successerrorColor);
+@include alert("alert-danger" , $dangererrorBackground , $dangerborderColor , $dangererrorColor);
+@include alert("alert-warning" , $warningerrorBackground, $warningborderColor , $warningerrorColor);
+@include alert("alert-info" , $infoerrorBackground, $infoborderColor , $infoerrorColor);
+
